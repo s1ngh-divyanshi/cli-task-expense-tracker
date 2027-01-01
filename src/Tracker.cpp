@@ -118,9 +118,22 @@ void Tracker::displayExpenseSummary() const {
     }
 
     cout << "\n=== Expense Summary ===\n";
-    cout << "Total Expenses: $" << fixed << setprecision(2) << total << "\n";
+    cout << "Total Expenses: ₹" << fixed << setprecision(2) << total << "\n";
     cout << "\nBreakdown by Category:\n";
     for (const auto& [cat, sum] : categoryTotals) {
-        cout << " - " << left << setw(15) << cat << ": $" << sum << "\n";
+        cout << " - " << left << setw(15) << cat << ": ₹" << sum << "\n";
     }
+    
+}
+
+const vector<Item>& Tracker::getAllItems() const {
+    return items;
+}
+
+map<string, double> Tracker::getCategoryTotals() const {
+    map<string, double> categoryTotals;
+    for (const auto& item : items) {
+        categoryTotals[item.category] += item.amount;
+    }
+    return categoryTotals;
 }
